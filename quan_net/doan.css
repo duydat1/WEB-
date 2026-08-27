@@ -1,0 +1,85 @@
+/* Tạo các thẻ đồ ăn  */
+
+/* Thẻ cha chứa tất cả các món */
+.pic {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép xuống dòng khi hết chỗ */
+    gap: 40px; /* Khoảng cách giữa các ô */
+    padding: 20px;
+}
+/* Khung cho từng món (Cố định chiều rộng để nó tự dàn hàng) */
+.card-item {
+    display: flex; /* Ảnh bên trái, chữ bên phải */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    width: 320px; /* Đặt chiều rộng cho từng ô món */
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+    margin-left: 35px;
+    margin-top: 20px;
+    gap: 15px; /* Khoảng cách giữa ảnh và chữ */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    /* Tạo animation phóng to  */
+    transition: all 0.4s ease;
+    cursor: pointer; /* Hiện con trỏ bàn tay khi rê vào */
+}
+
+/* Trạng thái KHI DI CHUỘT VÀO (HOVER) */
+.card-item:hover {
+    /* Phóng to box lên 180%  */
+    transform: scale(1.4);
+
+    /* Làm bóng đổ đậm hơn để tạo cảm giác box "nổi" hẳn lên trên mặt màn hình */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+    /* Đổi màu nền sang màu khác (ví dụ: vàng nhạt hoặc viền nổi bật) */
+    background: aqua;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 154, 158, 0.77) 9%,
+        rgba(224, 195, 252, 1) 19%,
+        rgba(161, 196, 253, 1) 31%,
+        rgba(168, 237, 234, 1) 48%,
+        rgba(168, 237, 234, 1) 57%,
+        rgba(255, 164, 164, 1) 82%
+    );
+    /* Đặt tâm nền ở giữa */
+    background-position: center center;
+
+    /* Chạy chuyển động lặp lại vô tận */
+    animation: shrinkToCenter 3s infinite linear;
+}
+/* Tạo animation thu nhỏ dải màu vào tâm */
+@keyframes shrinkToCenter {
+    0% {
+        background-size: 200% 200%;
+    }
+    100% {
+        background-size: 100% 100%;
+    }
+}
+
+/* Đóng khung cho Ảnh bên TRÁI */
+.card-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0; /* Không cho ảnh bị bóp nhỏ */
+}
+/* Khung Chữ bên PHẢI */
+.mo-ta {
+    display: flex;
+    flex-direction: column;
+}
+.mo-ta h2 {
+    margin: 0 0 5px 0;
+    font-size: 20px;
+    color: #333;
+}
+.mo-ta h3 {
+    margin: 3px 0;
+    font-size: 16px;
+    color: #666;
+}

@@ -3,32 +3,25 @@ body {
     padding: 0;
     min-height: 100vh;
 
-    /* Dải màu của bạn */
     background: linear-gradient(
         180deg,
         rgba(182, 186, 184, 1) 0%,
-        rgba(88, 171, 166, 1) 18%,
-        rgba(0, 255, 166, 1) 31%,
-        rgba(245, 113, 238, 1) 100%,
-        rgba(143, 227, 178, 1) 58%,
-        rgba(120, 211, 223, 1) 81%
+        /* Màu A */ rgba(88, 171, 166, 1) 20%,
+        rgba(0, 255, 166, 1) 40%,
+        rgba(245, 113, 238, 1) 60%,
+        rgba(120, 211, 223, 1) 80%,
+        rgba(182, 186, 184, 1) 100%
     );
-
-    /* 1. Phóng to kích thước nền để có khoảng trống cho màu trượt */
-    background-size: 100% 400%;
-
-    /* 2. Gọi hiệu ứng animation đặt tên là 'chuyenDongMau' */
-    /* Chạy trong 10 giây, chuyển động đều (ease), lặp lại vô tận (infinite), chạy qua chạy lại (alternate) */
-    animation: chuyenDongMau 10s ease infinite alternate;
+    background-size: 100% 200%;
+    animation: chuyenDongMau 6s linear infinite;
 }
 
-/* 3. Định nghĩa vị trí di chuyển của dải màu */
 @keyframes chuyenDongMau {
     0% {
-        background-position: 0% 0%; /* Nền ở vị trí đầu */
+        background-position: 0% 0%;
     }
     100% {
-        background-position: 0% 100%; /* Trượt nền xuống cuối */
+        background-position: 0% 200%; /* Trượt liên tục theo 1 chiều */
     }
 }
 
@@ -58,14 +51,15 @@ body {
     background: #000000;
     background: linear-gradient(
         90deg,
-        rgba(0, 0, 0, 1) 0%,
-        rgba(79, 62, 62, 0.78) 15%,
-        rgba(112, 76, 44, 1) 30%,
-        rgba(75, 122, 38, 1) 45%,
-        rgba(54, 107, 104, 1) 60%,
-        rgba(60, 62, 117, 1) 75%,
-        rgba(87, 39, 40, 1) 90%,
-        rgba(255, 255, 255, 1) 100%
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 154, 158, 0.7) 12%,
+        rgba(254, 207, 239, 0.6) 25%,
+        rgba(224, 195, 252, 0.5) 38%,
+        rgba(161, 196, 253, 0.6) 50%,
+        rgba(194, 233, 251, 0.5) 63%,
+        rgba(168, 237, 234, 0.6) 75%,
+        rgba(255, 236, 210, 0.7) 88%,
+        rgba(255, 255, 255, 0.9) 100%
     );
     height: 474px;
     width: 600px;
@@ -84,7 +78,7 @@ body {
     justify-content: center; /* Căn giữa theo chiều NGANG */
     padding: 20px;
     line-height: 60px;
-    color: white;
+    color: #1a1a1a;
 }
 /* Định nghĩa hướng trượt màu từ Trái qua Phải */
 @keyframes chuyenDongMau {
@@ -95,7 +89,7 @@ body {
         background-position: 100% 50%;
     }
 }
-.tk {
+.sodu {
     background: #ff0000;
     background: linear-gradient(
         90deg,
